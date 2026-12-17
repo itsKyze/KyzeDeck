@@ -1,0 +1,144 @@
+import ast
+import base64
+import json
+import os
+import sys
+from pathlib import Path
+from PyInstaller.config import CONF
+
+ROOT = Path(SPECPATH).parent
+SERVER = ROOT / "server"
+PLUGINS = ROOT / "plugins"
+WEB = ROOT / "web" / "dist"
+ICON = ROOT / "desktop" / "src-tauri" / "icons" / "icon.ico"
+
+if not (WEB / "index.html").exists():
+    raise SystemExit("web/dist is missing: run pnpm build in web/ first (or packaging/build.py without --skip-web).")
+
+
+def tree(source, target):
+    return [(str(f), str(Path(target) / f.parent.relative_to(source)))
+            for f in source.rglob("*") if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".pyc"]
+
+
+def imports(files):
+    found = set()
+    for file in files:
+        for node in ast.walk(ast.parse(file.read_text("utf-8"), str(file))):
+            if isinstance(node, ast.Import):
+                found.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+                found.add(node.module)
+    return found
+
+
+def shipped(folder):
+    return folder.name == "_shared" or not folder.name.startswith(("_", "."))
+
+
+sources = [*(f for f in PLUGINS.glob("*/*.py") if shipped(f.parent)), *(SERVER / "kyzedeck").rglob("*.py")]
+hidden = imports(sources) | {
+    "aiohttp", "psutil", "PIL.Image", "pychromecast", "pychromecast.controllers.dashcast", "pychromecast.discovery",
+    "zeroconf", "zeroconf.asyncio", "hid", "html.parser",
+    "_cffi_backend", "nacl._sodium",  # NaCl dynamically loads its CFFI backend when verifying OCR packs.
+}
+if sys.platform == "win32":
+    hidden |= {"pythoncom", "pywintypes", "win32api", "win32con", "win32gui", "win32ui", "win32process", "win32pdh",
+               "win32com", "win32com.client", "win32timezone", "comtypes", "comtypes.client", "pycaw", "pycaw.pycaw"}
+if sys.platform.startswith("linux"):
+    hidden |= {"dbus_fast", "dbus_fast.aio", "dbus_fast.service", "dbus_fast.message", "dbus_fast._private"}
+hidden = {name for name in hidden if not name.startswith(("winsdk", "win32", "pythoncom", "pywintypes", "comtypes", "pycaw"))
+          or sys.platform == "win32"}
+hidden = {name for name in hidden if not name.startswith("dbus_fast") or sys.platform.startswith("linux")}
+hidden = {name for name in hidden if name.split(".")[0] not in ("objc", "AppKit", "Foundation", "Quartz", "ApplicationServices", "GameController", "ScreenCaptureKit", "CoreMedia") or sys.platform == "darwin"}
+# The optional worker owns its native OCR stack even in a developer venv
+# where those packages happen to be installed.
+ocr_only = {"cv2", "numpy", "onnxruntime", "rapidocr_onnxruntime"}
+hidden = sorted(name for name in hidden if name.split(".")[0] not in ocr_only)
+
+# A locally built native helper (plugins/media/native/*.dylib) is never shipped: the one below is built for this machine.
+datas = [d for folder in PLUGINS.iterdir() if folder.is_dir() and shipped(folder)
+         for d in tree(folder, f"plugins/{folder.name}") if not d[0].endswith(".dylib")] + tree(WEB, "web/dist")
+binaries = []
+if sys.platform == "darwin":
+    # The opt-in MediaRemote Now Playing helper (plugins/media/mediaremote.py), compiled for this build's architecture.
+    import importlib.util
+    spec_media = importlib.util.spec_from_file_location("kyzedeck_build_mediaremote", PLUGINS / "media" / "mediaremote.py")
+    mediaremote = importlib.util.module_from_spec(spec_media)
+    spec_media.loader.exec_module(mediaremote)
+    helper = mediaremote.build(Path(CONF["workpath"]) / "mediaremote" / mediaremote.DYLIB_NAME)
+    binaries.append((str(helper), "plugins/media/native"))
+if sys.platform.startswith("linux"):
+    datas.append((str(ROOT / "packaging" / "linux" / "70-kyzedeck.rules"), "linux"))
+datas.append((str(SERVER / "kyzedeck" / "remix.json"), "kyzedeck"))
+if (SERVER / "kyzedeck" / "locales").exists():
+    datas += tree(SERVER / "kyzedeck" / "locales", "kyzedeck/locales")
+# Time zone data for the calendar extension: dateutil's own copy everywhere, tzdata where the OS has none (Windows).
+from PyInstaller.utils.hooks import collect_data_files
+datas += collect_data_files("dateutil.zoneinfo")
+if sys.platform == "win32":
+    datas += collect_data_files("tzdata")
+
+release_conf = json.loads((ROOT / "desktop" / "src-tauri" / "tauri.conf.json").read_text("utf-8"))
+trust_config = Path(CONF["workpath"]) / "vision-release.json"
+trust_config.parent.mkdir(parents=True, exist_ok=True)
+ocr_public_key = os.environ.get("KYZEDECK_OCR_PUBLIC_KEY", "").strip()
+if ocr_public_key and len(base64.b64decode(ocr_public_key, validate=True)) != 32:
+    raise SystemExit("KYZEDECK_OCR_PUBLIC_KEY must contain a raw 32-byte Ed25519 key in base64")
+trust_config.write_text(json.dumps({
+    "repo": os.environ.get("KYZEDECK_RELEASES_REPO") or "itsKyze/KyzeDeck",
+    "app_version": release_conf["version"],
+    "public_key": ocr_public_key,
+}), encoding="utf-8")
+datas.append((str(trust_config), "."))
+
+a = Analysis(
+    [str(ROOT / "packaging" / "kyzedeck_server.py")],
+    pathex=[str(SERVER)],
+    datas=datas,
+    binaries=binaries,
+    hiddenimports=hidden,
+    excludes=["tkinter", *sorted(ocr_only)],
+    noarchive=False,
+)
+preview_modules = {"mss", "PIL.JpegImagePlugin"}
+missing = preview_modules - {name for name, *_ in a.pure}
+if missing:
+    raise SystemExit(f"Vision preview dependencies missing from the bundle: {', '.join(sorted(missing))}. "
+                     "Install server/requirements.txt in the build environment.")
+
+# Detect accidental reintroduction through native library hooks or extension data.
+for entry, *_ in [*a.datas, *a.binaries, *a.pure]:
+    normalized = entry.lower().replace("\\", "/")
+    module = normalized.replace("/", ".").split(".", 1)[0]
+    if (normalized.endswith(".onnx") or module in ocr_only
+            or "opencv" in normalized or "onnxruntime" in normalized
+            or "external-plugins/" in normalized or "kyzedeck-ocr" in normalized):
+        raise SystemExit(f"Base server unexpectedly contains an OCR pack component: {entry}")
+version = None
+if sys.platform == "win32":
+    from PyInstaller.utils.win32 import versioninfo as vi
+
+    conf = json.loads((ROOT / "desktop" / "src-tauri" / "tauri.conf.json").read_text("utf-8"))
+    numbers = (*map(int, conf["version"].split("-")[0].split(".")), 0)
+    strings = {"CompanyName": "kyzedeck", "FileDescription": "KyzeDeck server", "ProductName": conf["productName"],
+               "FileVersion": conf["version"], "ProductVersion": conf["version"], "LegalCopyright": conf["bundle"]["copyright"],
+               "InternalName": "kyzedeck-server", "OriginalFilename": "kyzedeck-server.exe"}
+    version = vi.VSVersionInfo(
+        ffi=vi.FixedFileInfo(filevers=numbers, prodvers=numbers),
+        kids=[vi.StringFileInfo([vi.StringTable("040904B0", [vi.StringStruct(k, v) for k, v in strings.items()])]),
+              vi.VarFileInfo([vi.VarStruct("Translation", [0x0409, 1200])])])
+
+pyz = PYZ(a.pure)
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name="kyzedeck-server",
+    console=True,
+    upx=False,
+    version=version,
+    icon=str(ICON) if ICON.exists() and sys.platform == "win32" else None,
+)
+coll = COLLECT(exe, a.binaries, a.datas, name="kyzedeck-server", upx=False)

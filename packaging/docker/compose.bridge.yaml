@@ -1,0 +1,22 @@
+# KyzeDeck Server on a bridge network, for hosts where host networking isn't possible (Docker Desktop on
+# Windows or macOS, some NAS). Phones, browsers and the editor work. Cast can't discover TVs from inside the
+# bridge, so Cast is limited: see docs/SERVER.md.
+services:
+  kyzedeck:
+    image: ghcr.io/itskyze/kyzedeck-server:latest
+    container_name: kyzedeck
+    restart: unless-stopped
+    ports:
+      - "8770:8770"
+      - "8771:8771"
+    environment:
+      TZ: Europe/Paris
+      # The address of the Docker host on your network. Required on a bridge: screens and PCs use it.
+      KYZEDECK_ADDRESS: 192.168.1.20
+      # A bridge hides the real client address, so allow administration from the bridge's own network.
+      KYZEDECK_ADMIN_FROM: lan
+    volumes:
+      - kyzedeck-data:/data
+
+volumes:
+  kyzedeck-data:

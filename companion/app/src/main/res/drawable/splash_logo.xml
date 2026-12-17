@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="288dp" android:height="288dp"
+    android:viewportWidth="320" android:viewportHeight="320">
+  <group android:scaleX="0.52" android:scaleY="0.52" android:pivotX="160" android:pivotY="160">
+    <!-- Outer Deck Frame -->
+    <path android:pathData="M73,8 H247 A65,65 0 0 1 312,73 V247 A65,65 0 0 1 247,312 H73 A65,65 0 0 1 8,247 V73 A65,65 0 0 1 73,8 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="8" android:startY="8" android:endX="56.64" android:endY="312" android:startColor="#FF3b3f46" android:endColor="#FF292c33"/>
+      </aapt:attr>
+    </path>
+    <!-- Inner Recessed Keybed -->
+    <path android:pathData="M80,34 H240 A46,46 0 0 1 286,80 V240 A46,46 0 0 1 240,286 H80 A46,46 0 0 1 34,240 V80 A46,46 0 0 1 80,34 Z">
+      <aapt:attr name="android:fillColor">
+        <gradient android:type="linear" android:startX="34" android:startY="34" android:endX="34" android:endY="286" android:startColor="#FF1d2026" android:endColor="#FF252830"/>
+      </aapt:attr>
+    </path>
+    <group android:name="tile0" android:pivotX="86" android:pivotY="155">
+      <path android:pathData="M74,54 H98 A22,22 0 0 1 120,76 V244 A22,22 0 0 1 98,266 H74 A22,22 0 0 1 52,244 V76 A22,22 0 0 1 74,54 Z" android:fillColor="#FF5e626d"/>
+      <path android:pathData="M74,51 H98 A22,22 0 0 1 120,73 V236 A22,22 0 0 1 98,258 H74 A22,22 0 0 1 52,236 V73 A22,22 0 0 1 74,51 Z">
+        <aapt:attr name="android:fillColor">
+          <gradient android:type="linear" android:startX="52" android:startY="51" android:endX="62" android:endY="258" android:startColor="#FF9699a5" android:endColor="#FF7c808d"/>
+        </aapt:attr>
+      </path>
+      <path android:pathData="M86,88 A4,4 0 0 1 90,92 V216 A4,4 0 0 1 82,216 V92 A4,4 0 0 1 86,88 Z" android:fillColor="#661e2127"/>
+      <path android:pathData="M86,144 A4,4 0 0 1 90,148 V216 A4,4 0 0 1 82,216 V148 A4,4 0 0 1 86,144 Z" android:fillColor="#80ffffff"/>
+      <path android:pathData="M86,133.5 A10.5,10.5 0 1 1 85.99,133.5 Z" android:fillColor="#ebffffff"/>
+    </group>
+    <group android:name="tile1" android:pivotX="198" android:pivotY="100">
+      <path android:pathData="M206,54 L245,54 Q265,54 254,71 L212,135 Q202,151 183,151 L152,151 Q133,151 144,134 L187,70 Q196,54 206,54 Z" android:fillColor="#FF991a28"/>
+      <path android:pathData="M206,51 L245,51 Q265,51 254,68 L212,132 Q202,148 183,148 L152,148 Q133,148 144,131 L187,67 Q196,51 206,51 Z">
+        <aapt:attr name="android:fillColor">
+          <gradient android:type="linear" android:startX="140" android:startY="51" android:endX="152" android:endY="148" android:startColor="#FFde3347" android:endColor="#FFc42233"/>
+        </aapt:attr>
+      </path>
+    </group>
+    <group android:name="tile2" android:pivotX="198" android:pivotY="216">
+      <path android:pathData="M152,171 L183,171 Q202,171 212,187 L254,251 Q265,268 245,268 L206,268 Q196,268 187,252 L144,188 Q133,171 152,171 Z" android:fillColor="#FFb42c2a"/>
+      <path android:pathData="M152,167 L183,167 Q202,167 212,183 L254,247 Q265,264 245,264 L206,264 Q196,264 187,248 L144,184 Q133,167 152,167 Z">
+        <aapt:attr name="android:fillColor">
+          <gradient android:type="linear" android:startX="140" android:startY="167" android:endX="152" android:endY="264" android:startColor="#FFf95755" android:endColor="#FFe54240"/>
+        </aapt:attr>
+      </path>
+    </group>
+    <group android:name="tile3" android:pivotX="247" android:pivotY="158">
+      <path android:pathData="M247,141 A19,19 0 1 1 246.99,141 Z" android:fillColor="#FF5e626d"/>
+      <path android:pathData="M247,139 A19,19 0 1 1 246.99,139 Z">
+        <aapt:attr name="android:fillColor">
+          <gradient android:type="linear" android:startX="228" android:startY="139" android:endX="234" android:endY="177" android:startColor="#FF9699a5" android:endColor="#FF7c808d"/>
+        </aapt:attr>
+      </path>
+      <path android:pathData="M247,152 A6,6 0 1 1 246.99,152 Z" android:fillColor="#c7ffffff"/>
+    </group>
+  </group>
+</vector>

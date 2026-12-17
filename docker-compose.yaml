@@ -1,0 +1,26 @@
+# KyzeDeck Server for Linux Docker hosts (home labs, NAS and Raspberry Pi).
+# Start from the repository root: docker compose up -d --build
+# Host networking preserves local Cast discovery. Use docker-compose-coolify.yaml
+# for Coolify or packaging/docker/compose.bridge.yaml for bridge networking.
+services:
+  kyzedeck:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      KYZEDECK_MODE: server
+      KYZEDECK_DATA: /data
+      KYZEDECK_PORT: "${KYZEDECK_PORT:-8770}"
+      KYZEDECK_TLS_PORT: "${KYZEDECK_TLS_PORT:-8771}"
+      KYZEDECK_ADMIN_FROM: lan
+      KYZEDECK_ADDRESS: ${KYZEDECK_ADDRESS:-}
+      KYZEDECK_HOSTS: ${KYZEDECK_HOSTS:-}
+    volumes:
+      - kyzedeck-data:/data
+    # Inherits the HTTP /healthz health check from the Dockerfile.
+
+volumes:
+  kyzedeck-data:

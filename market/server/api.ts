@@ -1,0 +1,82 @@
+import { cached } from "./cache";
+import { advise } from "./compat";
+import { getExtension, listReleases } from "./catalog";
+import { kyzedeck } from "./kyzedeck";
+import { and, eq, inArray } from "drizzle-orm";
+import { db, extensions } from "./db";
+import { env } from "./env";
+
+export const json = (data: unknown, init: ResponseInit = {}) =>
+	new Response(JSON.stringify(data), {
+		...init,
+		headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "public, max-age=60", ...init.headers },
+	});
+
+export const installInfo = (slug: string, app: string | null) => cached(`info:${slug}:${app}`, 60_000, () => loadInstallInfo(slug, app));
+
+async function loadInstallInfo(slug: string, app: string | null) {
+	const row = await getExtension(slug);
+	if (!row || row.ext.status !== "published") return null;
+	const { ext } = row;
+	const needed = ext.dependencies.flatMap((x) => (x.kind === "extension" ? [x.slug] : []));
+	const [rels, info, found] = await Promise.all([
+		listReleases(ext.id),
+		kyzedeck(),
+		needed.length
+			? db
+					.select({ slug: extensions.slug, title: extensions.title })
+					.from(extensions)
+					.where(and(inArray(extensions.slug, needed), eq(extensions.status, "published")))
+			: [],
+	]);
+	const version = app ?? info.versions[0] ?? rels[0]?.kyzedeck ?? "0.0.0";
+	const advice = advise(rels, version, info.breaks);
+	const out = (r: (typeof rels)[number] | null) =>
+		r && {
+			tag: r.tag,
+			version: r.version,
+			kyzedeck: r.kyzedeck,
+			published_at: r.publishedAt.toISOString(),
+			notes: r.notes,
+			download: ext.blocked ? null : `${env.publicUrl}/api/v1/extensions/${ext.slug}/download/${encodeURIComponent(r.tag)}`,
+		};
+	let warning: string | null = null;
+	if (advice.latest && !advice.compatible) {
+		const changes = advice.between.map((b) => `${b.version}: ${b.summary}`).join(" ");
+		warning = advice.needsUpdate
+			? `The latest release (${advice.latest.version}) needs KyzeDeck ${advice.latest.kyzedeck} or later. ${advice.recommended ? `Release ${advice.recommended.version} works with KyzeDeck ${version}.` : "Update KyzeDeck to install it."} ${changes}`.trim()
+			: advice.recommended
+			? `The latest release (${advice.latest.version}) was built for KyzeDeck ${advice.latest.kyzedeck}, and the extension API changed since then. Release ${advice.recommended.version} works with KyzeDeck ${version}. ${changes}`.trim()
+			: `No release of this extension was built for an API that matches KyzeDeck ${version}. ${changes}`.trim();
+	}
+	return {
+		slug: ext.slug,
+		title: ext.title,
+		summary: ext.summary,
+		builtin: ext.builtin,
+		author: { name: row.author?.username ?? "KyzeDeck" },
+		url: `${env.publicUrl}/extensions/${ext.slug}`,
+		repo: ext.repoUrl,
+		logo: ext.logo,
+		blocked: ext.blocked ? { reason: ext.blockReason ?? "" } : null,
+		notice: ext.notice ? { level: ext.noticeLevel, text: ext.notice } : null,
+		dependencies: ext.dependencies.map((x) =>
+			x.kind === "extension"
+				? {
+						kind: "extension",
+						slug: x.slug,
+						title: found.find((f) => f.slug === x.slug)?.title ?? x.slug,
+						url: `${env.publicUrl}/extensions/${x.slug}`,
+						available: found.some((f) => f.slug === x.slug),
+					}
+				: x
+		),
+		kyzedeck: version,
+		latest: out(advice.latest),
+		recommended: out(advice.recommended),
+		compatible: advice.compatible,
+		needs_update: advice.needsUpdate,
+		warning,
+		releases: rels.map(out),
+	};
+}

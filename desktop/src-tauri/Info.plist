@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>KyzeDeck looks for Cast devices on your local network so it can show your pages on them.</string>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>KyzeDeck can control compatible apps when you explicitly enable their actions.</string>
+  <key>NSBonjourServices</key>
+  <array>
+    <string>_googlecast._tcp</string>
+  </array>
+</dict>
+</plist>

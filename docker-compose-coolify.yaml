@@ -1,0 +1,27 @@
+# KyzeDeck Server from source, for Coolify or any remote Docker host.
+# Set KYZEDECK_ADDRESS to the host's private IPv4 address (e.g. Tailscale).
+# Do not configure an HTTP reverse proxy: linked PCs use KyzeDeck's native TLS.
+services:
+  kyzedeck:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+      KYZEDECK_MODE: server
+      KYZEDECK_DATA: /data
+      KYZEDECK_PORT: "8770"
+      KYZEDECK_TLS_PORT: "8771"
+      KYZEDECK_BIND: 0.0.0.0
+      KYZEDECK_ADDRESS: ${KYZEDECK_ADDRESS:?}
+      KYZEDECK_ADMIN_FROM: lan
+    ports:
+      - "${KYZEDECK_ADDRESS:?}:8770:8770"
+      - "${KYZEDECK_ADDRESS:?}:8771:8771"
+    volumes:
+      - kyzedeck-data:/data
+    # Inherits the HTTP /healthz health check from the Dockerfile.
+
+volumes:
+  kyzedeck-data:

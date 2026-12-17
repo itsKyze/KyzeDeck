@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">KyzeDeck</title>
+  <desc id="desc">KyzeDeck logo: a geometric K formed by tactile Stream Deck style Bento keys in slate, red, and coral inside a recessed charcoal deck frame.</desc>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0.16" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#3b3f46"/>
+      <stop offset="1" stop-color="#292c33"/>
+    </linearGradient>
+    <linearGradient id="well" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2026"/>
+      <stop offset="1" stop-color="#252830"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0.1" y2="1">
+      <stop offset="0" stop-color="#de3347"/>
+      <stop offset="1" stop-color="#c42233"/>
+    </linearGradient>
+    <linearGradient id="slate" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#9699a5"/>
+      <stop offset="1" stop-color="#7c808d"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="0.1" y2="1">
+      <stop offset="0" stop-color="#f95755"/>
+      <stop offset="1" stop-color="#e54240"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".04"/>
+    </linearGradient>
+    <filter id="keycap" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="7" stdDeviation="4" flood-color="#0b0d11" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="304" height="304" rx="65" fill="url(#base)" stroke="url(#edge)" stroke-width="1.2"/>
+  <rect x="34" y="34" width="252" height="252" rx="46" fill="url(#well)" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.2"/>
+  <g filter="url(#keycap)">
+    <rect x="52" y="54" width="68" height="212" rx="22" fill="#5e626d"/>
+    <rect x="52" y="51" width="68" height="207" rx="22" fill="url(#slate)" stroke="url(#edge)" stroke-width="1.2"/>
+  </g>
+  <rect x="82" y="88" width="8" height="132" rx="4" fill="#1e2127" opacity="0.4"/>
+  <rect x="82" y="144" width="8" height="76" rx="4" fill="#ffffff" opacity="0.5"/>
+  <circle cx="86" cy="144" r="10.5" fill="#ffffff" opacity="0.92"/>
+  <g filter="url(#keycap)">
+    <circle cx="247" cy="160" r="19" fill="#5e626d"/>
+    <circle cx="247" cy="158" r="19" fill="url(#slate)" stroke="url(#edge)" stroke-width="1.2"/>
+  </g>
+  <circle cx="247" cy="158" r="6" fill="#ffffff" opacity="0.78"/>
+  <g filter="url(#keycap)">
+    <path d="M 206 54 L 245 54 Q 265 54 254 71 L 212 135 Q 202 151 183 151 L 152 151 Q 133 151 144 134 L 187 70 Q 196 54 206 54 Z" fill="#991a28"/>
+    <path d="M 206 51 L 245 51 Q 265 51 254 68 L 212 132 Q 202 148 183 148 L 152 148 Q 133 148 144 131 L 187 67 Q 196 51 206 51 Z" fill="url(#red)" stroke="url(#edge)" stroke-width="1.2"/>
+  </g>
+  <g filter="url(#keycap)">
+    <path d="M 152 171 L 183 171 Q 202 171 212 187 L 254 251 Q 265 268 245 268 L 206 268 Q 196 268 187 252 L 144 188 Q 133 171 152 171 Z" fill="#b42c2a"/>
+    <path d="M 152 167 L 183 167 Q 202 167 212 183 L 254 247 Q 265 264 245 264 L 206 264 Q 196 264 187 248 L 144 184 Q 133 167 152 167 Z" fill="url(#coral)" stroke="url(#edge)" stroke-width="1.2"/>
+  </g>
+</svg>

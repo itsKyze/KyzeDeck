@@ -1,0 +1,23 @@
+# KyzeDeck Server with Docker Compose. Host networking lets Cast find your TVs and Nest Hubs (mDNS) and lets
+# them reach the dashboards. See docs/SERVER.md for bridge networking and the other settings.
+services:
+  kyzedeck:
+    image: ghcr.io/itskyze/kyzedeck-server:latest
+    # To build from this checkout instead:  build: ../..
+    container_name: kyzedeck
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Paris
+      # Ports for screens (HTTP) and for the editor and linked PCs (HTTPS).
+      KYZEDECK_PORT: "8770"
+      KYZEDECK_TLS_PORT: "8771"
+      # Where administration is allowed from: lan (default, private networks and Tailscale), local or any.
+      # KYZEDECK_ADMIN_FROM: lan
+      # Extra names or addresses that reach this server, for its certificate: a DNS name, a Tailscale name...
+      # KYZEDECK_HOSTS: kyzedeck.home.arpa
+    volumes:
+      - kyzedeck-data:/data
+
+volumes:
+  kyzedeck-data:

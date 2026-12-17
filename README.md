@@ -1,0 +1,163 @@
+<p align="center">
+  <img src="docs/media/logo.svg" alt="" width="112">
+</p>
+
+<h1 align="center">KyzeDeck</h1>
+
+<p align="center">
+  <strong>Turn an old Android phone, a tablet or a Google Nest Hub into a touch dashboard and remote for your PC.</strong><br>
+  A free, open source control deck for the screens you already own: an Android app, any browser, or a cast to a smart display.<br>
+  Music with synced lyrics, Discord, your audio mixer, OBS, your lights and your AI coding agents, one tap away.
+</p>
+
+<p align="center">
+  <a href="https://github.com/itsKyze/KyzeDeck/releases/latest"><strong>Download</strong></a> ·
+  <a href="https://kyzedeck.zyron.site/download#android-companion">Android app</a> ·
+  <a href="https://kyzedeck.zyron.site">Website</a> ·
+  <a href="https://kyzedeck.zyron.site/demo/editor.html">Try the editor in your browser</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/itsKyze/KyzeDeck/releases/latest"><img src="https://img.shields.io/github/v/release/itsKyze/KyzeDeck?label=release" alt="Latest release"></a>
+  <a href="https://github.com/itsKyze/KyzeDeck/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/itsKyze/KyzeDeck/release.yml?label=build" alt="Build status"></a>
+  <a href="https://github.com/itsKyze/KyzeDeck/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fkyzedeck.zyron.site%2Fapi%2Fv1%2Fbadge%2Fdownloads" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/PC-Windows%20%7C%20macOS%20%7C%20Linux-informational" alt="Runs on Windows, macOS and Linux">
+  <img src="https://img.shields.io/badge/screen-Android%20app%20%7C%20any%20browser%20%7C%20Nest%20Hub-informational" alt="Screens: Android app, any browser, Nest Hub">
+  <a href="https://github.com/itsKyze/KyzeDeck/commits/main"><img src="https://img.shields.io/github/last-commit/itsKyze/KyzeDeck" alt="Last commit"></a>
+</p>
+
+<p align="center">
+  <img src="docs/media/showcase-android.webp" alt="Your old Android is now a control deck for your PC. KyzeDeck on an old Android phone, an old tablet and a Nest Hub, showing the clock, Discord voice, a music player with synced lyrics and the mic and headset keys" width="100%">
+</p>
+
+KyzeDeck runs on your PC (Windows, Linux or macOS) and shows pages of widgets and buttons on another screen over your local network. That screen can be an Android phone or tablet with the free Companion app, an iPad, a Nest Hub, an Echo Show, or anything else with a browser. You build the pages yourself in a desktop editor. It needs no account, and everything stays on your network. If you were about to buy a Stream Deck, try the phone in your drawer first.
+
+<p align="center">
+  <a href="market/public/home/film.mp4"><img src="docs/media/showcase.webp" alt="The KyzeDeck film: the camera moves in on a Nest Hub on a desk at night, then its pages change one after the other: music with lyrics, Discord, the audio mixer, the stream and the PC" width="100%"></a>
+</p>
+
+<p align="center"><sub>Eleven seconds of the film. Click it to watch all thirty with sound.</sub></p>
+
+## An old Android phone or tablet as your PC dashboard
+
+<img src="docs/media/showcase-free.webp" alt="The Android app is free. So is everything else. An Android phone showing a Claude Code permission request, with a tablet showing the audio mixer behind it" width="100%">
+
+Install KyzeDeck Companion on a phone or tablet running Android 8 or later, scan the QR code the PC shows, and the device becomes a full-screen deck. It pairs over Wi-Fi. USB and ADB over Wi-Fi are there if you want a wired panel. The app can keep the screen awake while it charges and dim it to a clock or a black screen when nobody touches it. On a tablet that stays on the desk, you can make KyzeDeck the Android Home app.
+
+<img src="docs/media/showcase-companion.webp" alt="Set the phone's screen from your PC. The Companion Apps settings in the KyzeDeck editor list a desk phone and an old tablet, next to the display settings: full screen, keep screen awake while charging and active brightness" width="100%">
+
+The PC shows each paired device's battery and connection, and sets its brightness, standby, ringer and media volume. The app is free, like every extension and the editor, and there's no trial that runs out. Get the APK from the [download page](https://kyzedeck.zyron.site/download#android-companion) or from the [latest release](https://github.com/itsKyze/KyzeDeck/releases/latest), then follow the [Android setup guide](docs/ANDROID.md).
+
+## A PC remote in any browser, on any device
+
+<img src="docs/media/showcase-browser.webp" alt="If it has a browser, it's a deck. KyzeDeck on an old laptop, a Nest Hub, a tablet and an old phone" width="100%">
+
+Without the app, open the address KyzeDeck shows in Chrome, Safari, Firefox or Edge. An iPad, an iPhone, an Echo Show, an old laptop or a Raspberry Pi with a touch screen all work, and you can add the page to the home screen. A Google Nest Hub or another Cast display gets the page in one click, with no jailbreak or custom firmware. Each screen can show its own profile, and you choose whether it can only view or also control. [Screens](docs/SCREENS.md) lists the devices that were tested.
+
+## What it does
+
+### Answer your AI agents with a tap
+
+<img src="docs/media/showcase-agents.webp" alt="Answer your AI agents from your desk. A Nest Hub showing the agent sessions and a Claude Code permission request with Allow and Deny buttons" width="100%">
+
+KyzeDeck follows Claude Code, Codex, GitHub Copilot CLI and seven other agents through their hooks. When one asks for permission, the request shows on the screen and you allow or deny it there, without switching windows. Each session also shows its live diffs, and a tile tracks your usage limits. See [AI agents](docs/AI_AGENTS.md).
+
+### A page for each thing you do
+
+<img src="docs/media/showcase-discord.webp" alt="The Discord page on a Nest Hub: the voice channel, the channel messages, mic and output faders, and keys for mute, deafen and push to talk" width="360" align="right">
+
+- Music, with lyrics synced word by word
+- Discord: who's talking, mute, deafen, a text channel
+- Your audio mixer as faders: SteelSeries Sonar, Windows volume, Discord output
+- Streaming: OBS and Streamlabs scenes, Twitch chat, alerts for follows and subs
+- Your PC: apps, power keys, CPU and GPU load
+- Buttons and macros: a hotkey, an app, a command, or several actions in a row
+
+The full list is in [Apps and devices](docs/INTEGRATIONS.md).
+
+<br clear="right">
+
+### 35 extensions, all free
+
+<img src="docs/media/showcase-all.webp" alt="Your whole desk on one screen. A wall of KyzeDeck extension pages: Discord, AI agents, OBS, Spotify, Home Assistant, Twitch, the Sonar mixer, the media player, Philips Hue, the weather, YouTube and Streamlabs" width="100%">
+
+Spotify, Twitch, YouTube, OBS, Streamlabs, Streamer.bot, Home Assistant, Google Home, Philips Hue, Elgato lights, Steam, Jellyfin, Voicemeeter, SteelSeries Sonar, GitHub, Slack, Trello, your calendar, your mail and your 3D printer each have an extension that ships with KyzeDeck. The [store](https://kyzedeck.zyron.site/extensions) lists them next to the ones other people write, and the app installs those in one click. Writing your own takes a Python file of about thirty lines: start with [Writing a plugin](docs/PLUGINS.md).
+
+### Build every page yourself
+
+<img src="docs/media/showcase-editor.webp" alt="Build every page yourself. The KyzeDeck editor with the music player selected, and a Nest Hub showing the same page" width="100%">
+
+Drag a widget in, resize it, point a key at a hotkey or an app, and the screen updates while you edit. A key can run several actions in a row and branch on a condition. Automations run on their own at a set time, when a condition turns true, or when you press a keyboard shortcut or click a mouse button in any app. See [The editor](docs/EDITOR.md) and [Button logic](docs/LOGIC.md).
+
+### Dark at night, light by day
+
+<img src="docs/media/showcase-themes.webp" alt="The same KyzeDeck page split in two: dark on the left, light on the right" width="100%">
+
+Pick a theme, set the hours, or let it follow the sun. The accent colour is yours to choose too.
+
+### Private by default
+
+Only the PC and the screens you allow can connect, each one as view only or with control. Data leaves the PC only when an extension needs it. [Privacy and security](docs/PRIVACY.md) says exactly what goes where.
+
+## How it compares
+
+<img src="docs/media/showcase-compare.webp" alt="One deck ticks every box. A table comparing KyzeDeck, Macro Deck and PhoneBox on the Android app, browser support, Nest Hub and Cast screens, AI agent requests, synced lyrics and the extension store" width="100%">
+
+KyzeDeck, [Macro Deck](https://macro-deck.app) and [PhoneBox](https://github.com/ersinkoc/phonebox) are all open source decks for a spare screen. The table shows what each project's own site and README said in December 2026. "Not listed" means those pages don't mention it.
+
+| | KyzeDeck | Macro Deck | PhoneBox |
+| --- | --- | --- | --- |
+| Android app | Free | Paid after a 7 day trial | Free |
+| iPhone and iPad | Browser, added to the home screen | App, paid after a 7 day trial | Experimental, built from source |
+| Any browser on your network | Yes | Yes, with fewer features than the app | Not listed |
+| Nest Hub and Cast screens | Yes | Not listed | Not listed |
+| Answer AI agent requests | Yes | Not listed | Yes |
+| Lyrics synced to the music | Yes | Not listed | Yes |
+| Extension store | Yes | Yes | Not listed |
+| Licence | MIT | Apache 2.0 | MIT |
+
+The site has longer comparisons: [KyzeDeck vs Macro Deck](https://kyzedeck.zyron.site/compare/macro-deck) and [KyzeDeck vs Stream Deck](https://kyzedeck.zyron.site/compare/stream-deck).
+
+## Get started
+
+On Windows, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/itsKyze/KyzeDeck/main/install.ps1 | iex
+```
+
+On Linux or macOS, in a terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/itsKyze/KyzeDeck/main/install.sh | bash
+```
+
+The script downloads the latest release, checks its SHA-256 checksum and installs it for your account. Run it again to update. You can also download an installer from the [Releases page](https://github.com/itsKyze/KyzeDeck/releases/latest): `KyzeDeck_x.y.z_x64-setup.exe` for Windows, or a `.deb`, a `.rpm` or an AppImage for Linux. A macOS build exists too, with fewer integrations.
+
+On first launch, an assistant finds your screen, connects the apps you pick and builds your first pages. [Install and first launch](docs/SETUP.md) walks through it and lists the install script's options.
+
+Then put it on a screen: install the [Android app](docs/ANDROID.md), cast to a Nest Hub, or open the address KyzeDeck shows in a browser.
+
+## Documentation
+
+| Guide | What's in it |
+| --- | --- |
+| [Install and first launch](docs/SETUP.md) | The setup assistant, themes, where your data lives, what works on each platform |
+| [Screens](docs/SCREENS.md) | Cast displays, browsers, Echo Show, and what happens when the PC sleeps |
+| [Android Companion](docs/ANDROID.md) | Pairing a phone or tablet, the dedicated tablet mode, USB and ADB, managing it from the PC |
+| [AI agents](docs/AI_AGENTS.md) | What the Hub shows for each agent, and how to install the hooks |
+| [Link Discord](docs/DISCORD.md) | Creating the small Discord app KyzeDeck needs, step by step |
+| [Apps and devices](docs/INTEGRATIONS.md) | OBS, Streamlabs, Twitch, YouTube, Spotify, Home Assistant, Google Home, lights, network, batteries |
+| [The editor](docs/EDITOR.md) | Pages, profiles, sequences, importing and exporting a profile |
+| [Privacy and security](docs/PRIVACY.md) | Who can connect, view or control access, and what data leaves the PC |
+| [Linux](docs/LINUX.md) and [macOS](docs/MACOS.md) | Installing on each, permissions and limits |
+| [KyzeDeck Server](docs/SERVER.md) | Hosting KyzeDeck 24/7 on a Linux box or in Docker, with your PCs linked to it |
+| [Writing a plugin](docs/PLUGINS.md) | Your own extension, with the reference in [PLUGIN_API.md](docs/PLUGIN_API.md) |
+| [Webhooks](docs/WEBHOOKS.md) | Values, banners, page changes and sequences sent by scripts, Home Assistant or a CI job |
+| [Build from source](docs/BUILD.md) | Running the server alone, building the desktop app and the installers |
+
+[docs/](docs/README.md) lists everything.
+
+## Image credits
+
+The pictures here and in [docs/](docs/README.md) show real works under free licences. The songs are by Josh Woodward ("The Raven and the Swan", "Bloom" and "Golden Sunrise"), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), from [joshwoodward.com](https://www.joshwoodward.com/). The game on the monitor is *Chickenhare and the Treasure of Spiking Beard*, from [screenshots by Sbounzone](https://commons.wikimedia.org/wiki/File:Screenshot_of_Chickenhare_and_the_Treasure_of_Spiking_Beard_in_a_world.jpg) under CC0. The avatars and the camera picture are CC0 or public domain photos from Flickr and rawpixel. People, channels, messages and projects on screen are made up.

@@ -1,0 +1,51 @@
+# Self-host KyzeDeck Website & Extension Marketplace (market/) on your PC with Docker + PostgreSQL + Cloudflare Tunnel
+#
+# Quick start:
+# 1. Copy market/.env.example to market/.env and fill in GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, ADMINS, and CLOUDFLARE_TUNNEL_TOKEN.
+# 2. Run: docker compose -f docker-compose.market.yml up -d --build
+#
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kyzedeck
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kyzedeck_local_pg_pass}
+      POSTGRES_DB: kyzedeck_market
+    volumes:
+      - kyzedeck-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kyzedeck -d kyzedeck_market"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  market:
+    build:
+      context: .
+      dockerfile: market/Dockerfile
+      args:
+        PUBLIC_URL: https://kyzedeck.zyron.site
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - market/.env
+    environment:
+      PORT: "3000"
+      PUBLIC_URL: https://kyzedeck.zyron.site
+      DATABASE_URL: postgres://kyzedeck:${POSTGRES_PASSWORD:-kyzedeck_local_pg_pass}@postgres:5432/kyzedeck_market
+      KYZEDECK_REPO: itsKyze/KyzeDeck
+    ports:
+      - "3000:3000"
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    depends_on:
+      - market
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+
+volumes:
+  kyzedeck-pg:
