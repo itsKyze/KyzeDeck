@@ -372,7 +372,7 @@ jobs:
             printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$KYZEDECK_ANDROID_KEYSTORE"
             # Maven Central sometimes answers 429 Too Many Requests: wait and try again before failing.
             for attempt in 1 2 3; do
-              (cd companion && ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease) && break
+              (cd companion && bash ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleRelease) && break
               [ "$attempt" = 3 ] && exit 1
               echo "Gradle failed (attempt $attempt), retrying in $((attempt * 60)) s."
               sleep $((attempt * 60))
