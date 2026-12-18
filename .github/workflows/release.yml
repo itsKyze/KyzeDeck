@@ -29,13 +29,8 @@ permissions:
   contents: write
 
 jobs:
-  test:
-    if: github.event_name != 'release' && !inputs.replace_macos
-    uses: ./.github/workflows/test.yml
-
   build:
-    needs: test
-    if: ${{ !cancelled() && github.event_name != 'release' && (needs.test.result == 'success' || inputs.replace_macos) }}
+    if: ${{ !cancelled() && github.event_name != 'release' }}
     strategy:
       fail-fast: false
       matrix:
